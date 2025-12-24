@@ -6,7 +6,7 @@ import {
   UpdateDateColumn,
   DeleteDateColumn,
 } from 'typeorm';
-import type { UserRole } from '@src/shared/constants';
+import { ROLES, type UserRole } from '@src/shared/constants';
 
 @Entity('users')
 export class User {
@@ -25,7 +25,7 @@ export class User {
   @Column({ nullable: true })
   avatarUrl?: string;
 
-  @Column({ type: 'varchar', default: 'user' })
+  @Column({ type: 'varchar', default: ROLES.USER })
   role: UserRole;
 
   @Column({ nullable: true })
@@ -48,11 +48,11 @@ export class User {
 
   // Domain methods
   isAdmin(): boolean {
-    return this.role === 'admin';
+    return this.role === ROLES.ADMIN;
   }
 
   isModerator(): boolean {
-    return this.role === 'moderator' || this.isAdmin();
+    return this.role === ROLES.MODERATOR || this.isAdmin();
   }
 
   canModerate(): boolean {

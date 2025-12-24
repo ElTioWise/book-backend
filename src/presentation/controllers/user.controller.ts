@@ -1,8 +1,20 @@
-import { Controller, Get, Put, Post, Delete, Body, Param, Query, UseGuards, HttpCode, HttpStatus } from '@nestjs/common';
-import { UserService } from '../../application/services/user.service';
-import { JwtAuthGuard } from '../guards/jwt-auth.guard';
-import { RolesGuard } from '../guards/roles.guard';
-import { Roles } from '../decorators/roles.decorator';
+import {
+  Controller,
+  Get,
+  Put,
+  Post,
+  Delete,
+  Body,
+  Param,
+  Query,
+  UseGuards,
+  HttpCode,
+  HttpStatus,
+} from '@nestjs/common';
+import { UserService } from '@src/application/services/user.service';
+import { JwtAuthGuard } from '@src/presentation/guards/jwt-auth.guard';
+import { RolesGuard } from '@src/presentation/guards/roles.guard';
+import { Roles } from '@src/presentation/decorators/roles.decorator';
 import { CurrentUser } from '../decorators/current-user.decorator';
 import { UserResponseDto } from '../dto/user/user-response.dto';
 import { UpdateProfileDto } from '../dto/user/update-profile.dto';
@@ -21,7 +33,9 @@ export class UserController {
   @Get('me')
   async getProfile(@CurrentUser() userId: string): Promise<UserResponseDto> {
     const user = await this.userService.getProfile(userId);
-    return plainToInstance(UserResponseDto, user, { excludeExtraneousValues: true });
+    return plainToInstance(UserResponseDto, user, {
+      excludeExtraneousValues: true,
+    });
   }
 
   @Put('me')
@@ -30,7 +44,9 @@ export class UserController {
     @Body() dto: UpdateProfileDto,
   ): Promise<UserResponseDto> {
     const user = await this.userService.updateProfile(userId, dto);
-    return plainToInstance(UserResponseDto, user, { excludeExtraneousValues: true });
+    return plainToInstance(UserResponseDto, user, {
+      excludeExtraneousValues: true,
+    });
   }
 
   @Post('me/change-password')
@@ -46,9 +62,13 @@ export class UserController {
   @Get()
   @UseGuards(RolesGuard)
   @Roles('admin', 'moderator')
-  async listUsers(@Query() query: ListUsersQueryDto): Promise<PaginatedUsersResponseDto> {
+  async listUsers(
+    @Query() query: ListUsersQueryDto,
+  ): Promise<PaginatedUsersResponseDto> {
     const result = await this.userService.listUsers(query);
-    return plainToInstance(PaginatedUsersResponseDto, result, { excludeExtraneousValues: true });
+    return plainToInstance(PaginatedUsersResponseDto, result, {
+      excludeExtraneousValues: true,
+    });
   }
 
   @Get(':id')
@@ -56,7 +76,9 @@ export class UserController {
   @Roles('admin', 'moderator')
   async getUserById(@Param('id') id: string): Promise<UserResponseDto> {
     const user = await this.userService.getUserById(id);
-    return plainToInstance(UserResponseDto, user, { excludeExtraneousValues: true });
+    return plainToInstance(UserResponseDto, user, {
+      excludeExtraneousValues: true,
+    });
   }
 
   @Put(':id/role')
@@ -67,7 +89,9 @@ export class UserController {
     @Body() dto: UpdateRoleDto,
   ): Promise<UserResponseDto> {
     const user = await this.userService.updateUserRole(id, dto.role);
-    return plainToInstance(UserResponseDto, user, { excludeExtraneousValues: true });
+    return plainToInstance(UserResponseDto, user, {
+      excludeExtraneousValues: true,
+    });
   }
 
   @Post(':id/activate')
@@ -76,7 +100,9 @@ export class UserController {
   @HttpCode(HttpStatus.OK)
   async activateUser(@Param('id') id: string): Promise<UserResponseDto> {
     const user = await this.userService.activateUser(id);
-    return plainToInstance(UserResponseDto, user, { excludeExtraneousValues: true });
+    return plainToInstance(UserResponseDto, user, {
+      excludeExtraneousValues: true,
+    });
   }
 
   @Post(':id/deactivate')
@@ -85,7 +111,9 @@ export class UserController {
   @HttpCode(HttpStatus.OK)
   async deactivateUser(@Param('id') id: string): Promise<UserResponseDto> {
     const user = await this.userService.deactivateUser(id);
-    return plainToInstance(UserResponseDto, user, { excludeExtraneousValues: true });
+    return plainToInstance(UserResponseDto, user, {
+      excludeExtraneousValues: true,
+    });
   }
 
   @Delete(':id')

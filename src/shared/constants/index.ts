@@ -33,4 +33,28 @@ export const ROLES = {
   ADMIN: 'admin',
 } as const;
 
+export const MESSAGES_ES = {
+  USER: {
+    NOT_FOUND: 'El usuario no fue encontrado.',
+    ACTIVATED: 'El usuario ha sido activado exitosamente.',
+    DEACTIVATED: 'El usuario ha sido desactivado exitosamente.',
+    OAUTH_ERROR: 'Los usuarios de OAuth no pueden cambiar la contraseña.',
+    PASSWORD_ERROR: 'La contraseña actual es incorrecta.',
+    NICKNAME_TAKEN: 'El apodo ya está en uso.',
+  },
+  ROLES: {
+    INSUFFICIENT_PERMISSIONS:
+      'Permisos insuficientes para realizar esta acción.',
+    ROLE_INVALID: 'El rol proporcionado no es válido.',
+  },
+  AUTH: {
+    INVALID_CREDENTIALS: 'Credenciales inválidas.',
+    UNAUTHORIZED: 'No autorizado.',
+  },
+  GENERIC: {
+    INTERNAL_ERROR: 'Ha ocurrido un error interno.',
+    VALIDATION_ERROR: 'Error de validación de datos.',
+  },
+} as const;
+
 export type UserRole = (typeof ROLES)[keyof typeof ROLES];

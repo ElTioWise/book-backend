@@ -1,6 +1,15 @@
-import { Injectable, Inject, NotFoundException, UnauthorizedException } from '@nestjs/common';
-import { USER_REPOSITORY, type IUserRepository } from '../../../domain/repositories/user.repository.interface';
-import * as bcrypt from 'bcrypt';
+import {
+  Injectable,
+  Inject,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
+import {
+  USER_REPOSITORY,
+  type IUserRepository,
+} from '@src/domain/repositories/user.repository.interface';
+import { MESSAGES_ES } from '@src/shared/constants';
+import { comparePasswords, hashPassword } from '@src/shared/utils/encrypt';
 
 export interface ChangePasswordDto {
   currentPassword: string;
@@ -19,23 +28,22 @@ export class ChangePasswordUseCase {
       (await this.userRepository.findById(userId))?.email || '',
     );
 
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
+    if (!user) throw new NotFoundException(MESSAGES_ES.USER.NOT_FOUND);
 
     // OAuth users cannot change password
-    if (user.oauthProvider) {
-      throw new UnauthorizedException('OAuth users cannot change password');
-    }
+    if (user.oauthProvider)
+      throw new UnauthorizedException(MESSAGES_ES.USER.OAUTH_ERROR);
 
     // Verify current password
-    const isPasswordValid = await bcrypt.compare(dto.currentPassword, user.password || '');
-    if (!isPasswordValid) {
-      throw new UnauthorizedException('Current password is incorrect');
-    }
+    const isPasswordValid = await comparePasswords(
+      dto.currentPassword,
+      user.password || '',
+    );
+    if (!isPasswordValid)
+      throw new UnauthorizedException(MESSAGES_ES.USER.PASSWORD_ERROR);
 
     // Hash new password
-    const hashedPassword = await bcrypt.hash(dto.newPassword, 10);
+    const hashedPassword = await hashPassword(dto.newPassword);
 
     // Update password
     await this.userRepository.update(userId, { password: hashedPassword });

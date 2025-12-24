@@ -1,7 +1,15 @@
-import { Injectable, Inject, NotFoundException, BadRequestException } from '@nestjs/common';
-import { USER_REPOSITORY, type IUserRepository } from '../../../domain/repositories/user.repository.interface';
-import type { User } from '../../../domain/entities/user.entity';
-import type { UserRole } from '../../../shared/constants';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import {
+  type IUserRepository,
+  USER_REPOSITORY,
+} from '@src/domain/repositories/user.repository.interface';
+import type { User } from '@src/domain/entities/user.entity';
+import { MESSAGES_ES, ROLES, UserRole } from '@src/shared/constants';
 
 @Injectable()
 export class UpdateUserRoleUseCase {
@@ -13,17 +21,14 @@ export class UpdateUserRoleUseCase {
   async execute(userId: string, role: UserRole): Promise<User> {
     const user = await this.userRepository.findById(userId);
 
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
+    if (!user) throw new NotFoundException(MESSAGES_ES.USER.NOT_FOUND);
 
     // Validate role
-    const validRoles = ['user', 'moderator', 'admin'];
+    const validRoles = [ROLES.USER, ROLES.MODERATOR, ROLES.ADMIN];
     if (!validRoles.includes(role)) {
-      throw new BadRequestException('Invalid role');
+      throw new BadRequestException(MESSAGES_ES.ROLES.ROLE_INVALID);
     }
 
-    const updatedUser = await this.userRepository.update(userId, { role });
-    return updatedUser;
+    return await this.userRepository.update(userId, { role });
   }
 }

@@ -1,8 +1,12 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Like } from 'typeorm';
-import { User } from '../../../domain/entities/user.entity';
-import { IUserRepository, FindAllOptions, FindAllResult } from '../../../domain/repositories/user.repository.interface';
+import { Repository } from 'typeorm';
+import { User } from '@src/domain/entities/user.entity';
+import {
+  IUserRepository,
+  FindAllOptions,
+  FindAllResult,
+} from '@src/domain/repositories/user.repository.interface';
 
 @Injectable()
 export class UserRepository implements IUserRepository {
@@ -31,7 +35,10 @@ export class UserRepository implements IUserRepository {
     return this.repository.findOne({ where: { nickname } });
   }
 
-  async findByOAuthProvider(provider: string, oauthId: string): Promise<User | null> {
+  async findByOAuthProvider(
+    provider: string,
+    oauthId: string,
+  ): Promise<User | null> {
     return this.repository.findOne({
       where: { oauthProvider: provider, oauthId },
     });

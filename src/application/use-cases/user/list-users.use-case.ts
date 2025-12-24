@@ -1,6 +1,9 @@
 import { Injectable, Inject } from '@nestjs/common';
-import { USER_REPOSITORY, type IUserRepository } from '../../../domain/repositories/user.repository.interface';
-import type { User } from '../../../domain/entities/user.entity';
+import {
+  USER_REPOSITORY,
+  type IUserRepository,
+} from '@src/domain/repositories/user.repository.interface';
+import type { User } from '@src/domain/entities/user.entity';
 
 export interface ListUsersQuery {
   page?: number;

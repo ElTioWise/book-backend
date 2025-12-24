@@ -1,6 +1,15 @@
-import { Injectable, Inject, NotFoundException, ConflictException } from '@nestjs/common';
-import { USER_REPOSITORY, type IUserRepository } from '../../../domain/repositories/user.repository.interface';
-import type { User } from '../../../domain/entities/user.entity';
+import {
+  ConflictException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import {
+  type IUserRepository,
+  USER_REPOSITORY,
+} from '@src/domain/repositories/user.repository.interface';
+import type { User } from '@src/domain/entities/user.entity';
+import { MESSAGES_ES } from '@src/shared/constants';
 
 export interface UpdateProfileDto {
   nickname?: string;
@@ -17,19 +26,17 @@ export class UpdateProfileUseCase {
   async execute(userId: string, dto: UpdateProfileDto): Promise<User> {
     const user = await this.userRepository.findById(userId);
 
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
+    if (!user) throw new NotFoundException(MESSAGES_ES.USER.NOT_FOUND);
 
     // Check if nickname is taken by another user
     if (dto.nickname && dto.nickname !== user.nickname) {
-      const existingUser = await this.userRepository.findByNickname(dto.nickname);
-      if (existingUser && existingUser.id !== userId) {
-        throw new ConflictException('Nickname is already taken');
-      }
+      const existingUser = await this.userRepository.findByNickname(
+        dto.nickname,
+      );
+      if (existingUser && existingUser.id !== userId)
+        throw new ConflictException(MESSAGES_ES.USER.NICKNAME_TAKEN);
     }
 
-    const updatedUser = await this.userRepository.update(userId, dto);
-    return updatedUser;
+    return await this.userRepository.update(userId, dto);
   }
 }

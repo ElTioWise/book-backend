@@ -1,17 +1,17 @@
 import { Injectable } from '@nestjs/common';
-import { GetProfileUseCase } from '../use-cases/user/get-profile.use-case';
-import { GetUserByIdUseCase } from '../use-cases/user/get-user-by-id.use-case';
-import { UpdateProfileUseCase } from '../use-cases/user/update-profile.use-case';
-import { ChangePasswordUseCase } from '../use-cases/user/change-password.use-case';
+import { GetProfileUseCase } from '@src/application/use-cases/user/get-profile.use-case';
+import { GetUserByIdUseCase } from '@src/application/use-cases/user/get-user-by-id.use-case';
+import { UpdateProfileUseCase } from '@src/application/use-cases/user/update-profile.use-case';
+import { ChangePasswordUseCase } from '@src/application/use-cases/user/change-password.use-case';
 import {
   ListUsersUseCase,
   type ListUsersQuery,
   type PaginatedUsers,
-} from '../use-cases/user/list-users.use-case';
-import { UpdateUserRoleUseCase } from '../use-cases/user/update-user-role.use-case';
-import { ActivateUserUseCase } from '../use-cases/user/activate-user.use-case';
-import { DeactivateUserUseCase } from '../use-cases/user/deactivate-user.use-case';
-import { DeleteUserUseCase } from '../use-cases/user/delete-user.use-case';
+} from '@src/application/use-cases/user/list-users.use-case';
+import { UpdateUserRoleUseCase } from '@src/application/use-cases/user/update-user-role.use-case';
+import { ActivateUserUseCase } from '@src/application/use-cases/user/activate-user.use-case';
+import { DeactivateUserUseCase } from '@src/application/use-cases/user/deactivate-user.use-case';
+import { DeleteUserUseCase } from '@src/application/use-cases/user/delete-user.use-case';
 import type { User } from '@src/domain/entities/user.entity';
 import type { UserRole } from '@src/shared/constants';
 
